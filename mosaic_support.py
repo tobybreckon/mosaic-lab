@@ -67,8 +67,8 @@ def get_features(img, thres):
 
     # check which features we have available
 
-    (major, minor, _) = cv2.__version__.split(".")
-    if ((int(major) >= 4) and (int(minor) >= 4)):
+    (major, minor) = cv2.__version__.split(".")[:2]
+    if ((int(major), int(minor)) >= (4, 4)):
 
         # if we have SIFT available then use it (in main branch OpenCV > 4.4)
 
@@ -104,8 +104,8 @@ def match_features(des1, des2, number_of_checks, match_ratio):
 
     # check which features we have available / are using
 
-    (major, minor, _) = cv2.__version__.split(".")
-    if (((int(major) >= 4) and (int(minor) >= 4)) or
+    (major, minor) = cv2.__version__.split(".")[:2]
+    if (((int(major), int(minor)) >= (4, 4)) or
             (non_free_algorithms_present())):
 
         # assume we are using SIFT/SURF points use
